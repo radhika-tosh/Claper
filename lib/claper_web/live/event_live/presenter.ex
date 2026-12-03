@@ -95,25 +95,25 @@ defmodule ClaperWeb.EventLive.Presenter do
   defp wedding_florals(assigns) do
     ~H"""
     <img
-      src="/wedding/leaves-corner-top-left.png"
+      src="/wedding/leaves-corner-top-left.webp"
       alt=""
       aria-hidden="true"
       class="wd-floral wd-floral-tl h-[34vh] w-auto"
     />
     <img
-      src="/wedding/leaves-corner-top-right.png"
+      src="/wedding/leaves-corner-top-right.webp"
       alt=""
       aria-hidden="true"
       class="wd-floral wd-floral-tr h-[34vh] w-auto"
     />
     <img
-      src="/wedding/lotus-cluster-bottom-left.png"
+      src="/wedding/lotus-cluster-bottom-left.webp"
       alt=""
       aria-hidden="true"
       class="wd-floral wd-floral-bl h-[46vh] w-auto"
     />
     <img
-      src="/wedding/lotus-cluster-bottom-right.png"
+      src="/wedding/lotus-cluster-bottom-right.webp"
       alt=""
       aria-hidden="true"
       class="wd-floral wd-floral-br h-[40vh] w-auto"

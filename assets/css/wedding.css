@@ -4,29 +4,71 @@
  * dashboard keeps Claper's stock look. Assets live in priv/static/wedding.
  */
 
+/* Each font is split into Latin and Devanagari subsets; browsers only
+   download the Devanagari file when Hindi text is on screen. */
+
 @font-face {
   font-family: "Rozha One";
-  src: url("/wedding/fonts/RozhaOne-Regular.ttf") format("truetype");
+  src: url("/wedding/fonts/RozhaOne-Regular-latin.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+20B9, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
+@font-face {
+  font-family: "Rozha One";
+  src: url("/wedding/fonts/RozhaOne-Regular-deva.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+
 @font-face {
   font-family: "Martel";
-  src: url("/wedding/fonts/Martel-SemiBold.ttf") format("truetype");
+  src: url("/wedding/fonts/Martel-SemiBold-latin.woff2") format("woff2");
   font-weight: 600;
   font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+20B9, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
 @font-face {
   font-family: "Martel";
-  src: url("/wedding/fonts/Martel-Bold.ttf") format("truetype");
+  src: url("/wedding/fonts/Martel-SemiBold-deva.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+
+@font-face {
+  font-family: "Martel";
+  src: url("/wedding/fonts/Martel-Bold-latin.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+20B9, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
 @font-face {
   font-family: "Martel";
-  src: url("/wedding/fonts/Martel-ExtraBold.ttf") format("truetype");
+  src: url("/wedding/fonts/Martel-Bold-deva.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+
+@font-face {
+  font-family: "Martel";
+  src: url("/wedding/fonts/Martel-ExtraBold-latin.woff2") format("woff2");
   font-weight: 800;
   font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+20B9, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Martel";
+  src: url("/wedding/fonts/Martel-ExtraBold-deva.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+25CC, U+A830-A839, U+A8E0-A8FF;
 }
 
 :root {
@@ -43,7 +85,7 @@
 
 .wd-paper {
   background-color: var(--wd-ivory);
-  background-image: url("/wedding/paper-portrait.jpg");
+  background-image: url("/wedding/paper-portrait.webp");
   background-size: cover;
   background-position: center;
   color: var(--wd-red);
@@ -53,7 +95,7 @@
 
 .wd-paper-landscape {
   background-color: var(--wd-ivory);
-  background-image: url("/wedding/paper-landscape.jpg");
+  background-image: url("/wedding/paper-landscape.webp");
   background-size: cover;
   background-position: center;
   color: var(--wd-red);

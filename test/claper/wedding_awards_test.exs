@@ -39,14 +39,14 @@ defmodule Claper.WeddingAwardsTest do
 
   test "choices keep nominees as written and add non-nominated members for Other" do
     [csu, manuhaar, lad_kod] = WeddingAwards.parse(@text)
-    members = ["sandeep bhutoria", "Dinesh Baid", "Dinesh Baid", "Kishan Binani"]
+    members = ["sandeep bhutoria", "Kishan Binani", "Dinesh Baid", "Dinesh Baid", "atul Rathi"]
 
     assert WeddingAwards.choices(csu, members) ==
-             ["Rajesh Kankaria", "Sandeep Bhutoria", "Dinesh Baid", "Kishan Binani"]
+             ["Rajesh Kankaria", "Sandeep Bhutoria", "atul Rathi", "Dinesh Baid", "Kishan Binani"]
 
     # No "Other": members are not added; duplicate nominees are kept (the joke).
     assert WeddingAwards.choices(manuhaar, members) == ["Madan dadu", "madan dadu", "madan dadu"]
     # No nominees: dropdown only.
-    assert WeddingAwards.choices(lad_kod, ["A", "B"]) == ["A", "B"]
+    assert WeddingAwards.choices(lad_kod, ["b", "A"]) == ["A", "b"]
   end
 end

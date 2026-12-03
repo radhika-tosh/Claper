@@ -78,7 +78,8 @@ defmodule Claper.WeddingAwards do
 
   @doc """
   Choices for an award: the nominees (kept exactly as written, duplicates
-  included), then group members not already nominated when "Other" is set.
+  included), then group members not already nominated when "Other" is set,
+  sorted A–Z for the dropdown.
   """
   def choices(award, members) do
     nominated = MapSet.new(award.nominees, &String.downcase/1)
@@ -88,6 +89,7 @@ defmodule Claper.WeddingAwards do
         members
         |> Enum.uniq_by(&String.downcase/1)
         |> Enum.reject(&MapSet.member?(nominated, String.downcase(&1)))
+        |> Enum.sort_by(&String.downcase/1)
       else
         []
       end

@@ -123,6 +123,8 @@ defmodule Claper.WeddingAwards do
       "position" => 0,
       "enabled" => false,
       "multiple" => false,
+      # Guests must not see live percentages; results are revealed on the projector.
+      "show_results" => false,
       "nominee_count" => length(award.nominees),
       "poll_opts" => Enum.map(choices, &%{"content" => &1})
     }
@@ -147,7 +149,8 @@ defmodule Claper.WeddingAwards do
           {:skipped, "already has votes"}
 
         Enum.map(existing.poll_opts, & &1.content) == choices and
-          existing.nominee_count == length(award.nominees) and existing.position == 0 ->
+          existing.nominee_count == length(award.nominees) and existing.position == 0 and
+            existing.show_results == false ->
           {:unchanged, nil}
 
         true ->

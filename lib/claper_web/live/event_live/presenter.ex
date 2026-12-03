@@ -91,6 +91,36 @@ defmodule ClaperWeb.EventLive.Presenter do
     """
   end
 
+  # Wedding theme: leaf and lotus corners for full-screen presenter layers.
+  defp wedding_florals(assigns) do
+    ~H"""
+    <img
+      src="/wedding/leaves-corner-top-left.png"
+      alt=""
+      aria-hidden="true"
+      class="wd-floral wd-floral-tl h-[34vh] w-auto"
+    />
+    <img
+      src="/wedding/leaves-corner-top-right.png"
+      alt=""
+      aria-hidden="true"
+      class="wd-floral wd-floral-tr h-[34vh] w-auto"
+    />
+    <img
+      src="/wedding/lotus-cluster-bottom-left.png"
+      alt=""
+      aria-hidden="true"
+      class="wd-floral wd-floral-bl h-[46vh] w-auto"
+    />
+    <img
+      src="/wedding/lotus-cluster-bottom-right.png"
+      alt=""
+      aria-hidden="true"
+      class="wd-floral wd-floral-br h-[40vh] w-auto"
+    />
+    """
+  end
+
   defp leader?(%{assigns: %{current_user: current_user}} = _socket, event) do
     Claper.Events.led_by?(current_user.email, event) || event.user.id == current_user.id
   end

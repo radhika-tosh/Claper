@@ -1,0 +1,263 @@
+/*
+ * Raghav & Kopal — Shubh Vivah theme (from the wedding theme kit).
+ * Applied to the attendee room and the presenter screen only; the host
+ * dashboard keeps Claper's stock look. Assets live in priv/static/wedding.
+ */
+
+@font-face {
+  font-family: "Rozha One";
+  src: url("/wedding/fonts/RozhaOne-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Martel";
+  src: url("/wedding/fonts/Martel-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Martel";
+  src: url("/wedding/fonts/Martel-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Martel";
+  src: url("/wedding/fonts/Martel-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-display: swap;
+}
+
+:root {
+  --wd-red: #a3181c;
+  --wd-red-dark: #7f1215;
+  --wd-green: #2f6b1f;
+  --wd-ivory: #faf0de;
+  --wd-gold: #b7832a;
+  --wd-pink: #f77c92;
+  --wd-ink: #4a1a12;
+}
+
+/* ---------- Surfaces ---------- */
+
+.wd-paper {
+  background-color: var(--wd-ivory);
+  background-image: url("/wedding/paper-portrait.jpg");
+  background-size: cover;
+  background-position: center;
+  color: var(--wd-red);
+  font-family: "Martel", Georgia, serif;
+  font-weight: 600;
+}
+
+.wd-paper-landscape {
+  background-color: var(--wd-ivory);
+  background-image: url("/wedding/paper-landscape.jpg");
+  background-size: cover;
+  background-position: center;
+  color: var(--wd-red);
+  font-family: "Martel", Georgia, serif;
+  font-weight: 600;
+}
+
+/* Florals sit behind content and never take clicks. */
+.wd-floral {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+.wd-floral-tl { top: 0; left: 0; }
+.wd-floral-tr { top: 0; right: 0; }
+.wd-floral-bl { bottom: 0; left: 0; }
+.wd-floral-br { bottom: 0; right: 0; }
+
+/* ---------- Type ---------- */
+
+.wd-display {
+  font-family: "Rozha One", "Martel", Georgia, serif;
+  font-weight: 400;
+  color: var(--wd-red);
+  line-height: 1.1;
+  letter-spacing: 0.005em;
+}
+
+.wd-label {
+  font-family: "Martel", Georgia, serif;
+  font-weight: 800;
+  color: var(--wd-green);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.wd-muted {
+  color: color-mix(in srgb, var(--wd-red) 70%, var(--wd-ivory));
+}
+
+.wd-divider {
+  display: block;
+  height: 14px;
+  width: min(220px, 70%);
+  margin-inline: auto;
+  background: url("/wedding/divider-red.svg") center / contain no-repeat;
+}
+
+/* ---------- Poll card (attendee) ---------- */
+
+.wd-card {
+  background: rgba(255, 252, 245, 0.88);
+  border: 1px solid color-mix(in srgb, var(--wd-red) 22%, transparent);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px -12px rgba(127, 18, 21, 0.25);
+  backdrop-filter: blur(2px);
+}
+
+.wd-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  min-height: 3.25rem;
+  padding: 0.7rem 1rem;
+  border-radius: 14px;
+  border: 1.5px solid color-mix(in srgb, var(--wd-red) 28%, transparent);
+  background: #fffaf1;
+  color: var(--wd-red);
+  font-family: "Martel", Georgia, serif;
+  font-weight: 700;
+  font-size: 1rem;
+  text-align: left;
+  transition: background-color 150ms, border-color 150ms, color 150ms, transform 80ms;
+}
+.wd-option:active { transform: scale(0.99); }
+.wd-option:hover { border-color: var(--wd-red); }
+.wd-option[aria-pressed="true"],
+.wd-option.is-voted {
+  background: var(--wd-red);
+  border-color: var(--wd-red);
+  color: #fff8ec;
+}
+
+/* Result fill behind an option (when results are visible). */
+.wd-option-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: color-mix(in srgb, var(--wd-pink) 28%, transparent);
+  transition: width 700ms ease;
+}
+.wd-option.is-voted .wd-option-fill {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.wd-radio {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  opacity: 0.85;
+}
+.wd-radio > span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: currentColor;
+}
+
+.wd-select {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.7rem 2.5rem 0.7rem 1rem;
+  border-radius: 14px;
+  border: 1.5px dashed color-mix(in srgb, var(--wd-green) 55%, transparent);
+  background-color: #fffaf1;
+  color: var(--wd-green);
+  font-family: "Martel", Georgia, serif;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.wd-select:focus {
+  outline: none;
+  border-color: var(--wd-green);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--wd-green) 20%, transparent);
+}
+.wd-select.is-selected {
+  border-style: solid;
+  border-color: var(--wd-red);
+  background-color: var(--wd-red);
+  color: #fff8ec;
+}
+
+.wd-button {
+  width: 100%;
+  min-height: 3.25rem;
+  border-radius: 9999px;
+  background: var(--wd-red);
+  color: #fff8ec;
+  font-family: "Rozha One", "Martel", Georgia, serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 20px -8px rgba(127, 18, 21, 0.6);
+  transition: background-color 150ms, transform 80ms;
+}
+.wd-button:hover { background: var(--wd-red-dark); }
+.wd-button:active { transform: scale(0.99); }
+.wd-button:disabled {
+  background: color-mix(in srgb, var(--wd-red) 25%, var(--wd-ivory));
+  color: color-mix(in srgb, var(--wd-red) 55%, var(--wd-ivory));
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.wd-button.is-done {
+  background: var(--wd-green);
+  color: #fff8ec;
+  box-shadow: none;
+}
+
+/* ---------- Presenter results ---------- */
+
+.wd-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: 9999px;
+  border: 2px solid color-mix(in srgb, var(--wd-red) 30%, transparent);
+  background: rgba(255, 250, 241, 0.85);
+  color: var(--wd-red);
+  font-family: "Martel", Georgia, serif;
+  font-weight: 800;
+}
+.wd-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--wd-pink) 55%, var(--wd-ivory)),
+    color-mix(in srgb, var(--wd-pink) 75%, var(--wd-ivory))
+  );
+  transition: width 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wd-bar.is-leader {
+  border-color: var(--wd-gold);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--wd-gold) 35%, transparent);
+}
+.wd-bar.is-leader .wd-bar-fill {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--wd-gold) 45%, var(--wd-ivory)),
+    color-mix(in srgb, var(--wd-gold) 65%, var(--wd-ivory))
+  );
+}
+/* Text over the fill: white where the fill is, red elsewhere. */
+.wd-bar-text {
+  position: relative;
+  z-index: 1;
+  mix-blend-mode: normal;
+}

@@ -95,6 +95,32 @@ defmodule Claper.WeddingAwards do
     award.nominees ++ extras
   end
 
+  @doc """
+  Deletes every vote on the event's polls and zeroes the counts. Used to wipe
+  a rehearsal before the real event (WEDDING_RESET_VOTES=yes at boot).
+  """
+  def reset_votes(event_code) do
+    code = event_code |> String.trim() |> String.downcase()
+
+    poll_ids =
+      from(p in Poll,
+        join: pf in assoc(p, :presentation_file),
+        join: e in assoc(pf, :event),
+        where: e.code == ^code,
+        select: p.id
+      )
+      |> Repo.all()
+
+    {votes, _} = Repo.delete_all(from v in Claper.Polls.PollVote, where: v.poll_id in ^poll_ids)
+
+    Repo.update_all(from(o in Claper.Polls.PollOpt, where: o.poll_id in ^poll_ids),
+      set: [vote_count: 0]
+    )
+
+    Logger.warning("[wedding] reset: deleted #{votes} votes on #{length(poll_ids)} awards")
+    votes
+  end
+
   def sync(event_code, dir \\ Application.app_dir(:claper, "priv/wedding")) do
     code = event_code |> String.trim() |> String.downcase()
 

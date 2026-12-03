@@ -38,7 +38,13 @@ defmodule Claper.Release do
         Application.ensure_all_started(:ssl)
 
         for repo <- repos() do
-          {:ok, _, _} = Ecto.Migrator.with_repo(repo, fn _ -> Claper.WeddingAwards.sync(code) end)
+          {:ok, _, _} =
+            Ecto.Migrator.with_repo(repo, fn _ ->
+              if System.get_env("WEDDING_RESET_VOTES") == "yes",
+                do: Claper.WeddingAwards.reset_votes(code)
+
+              Claper.WeddingAwards.sync(code)
+            end)
         end
 
       _ ->

@@ -257,7 +257,16 @@ config :claper, ClaperWeb.Endpoint,
   same_site_cookie: same_site_cookie,
   secure_cookie: secure_cookie
 
+# Private single-event deploys: "/" sends attendees straight to this event
+# instead of the "enter a code" page. Leave unset for normal behaviour.
+default_event_code =
+  case get_var_from_path_or_env(config_dir, "DEFAULT_EVENT_CODE") do
+    code when is_binary(code) and code != "" -> code |> String.trim() |> String.downcase()
+    _ -> nil
+  end
+
 config :claper,
+  default_event_code: default_event_code,
   enable_account_creation: enable_account_creation,
   email_confirmation: email_confirmation,
   allow_unlink_external_provider: allow_unlink_external_provider,

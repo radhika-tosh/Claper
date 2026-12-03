@@ -31,8 +31,16 @@ defmodule ClaperWeb.EventLive.Join do
   end
 
   defp apply_action(socket, :index, _params) do
-    socket
-    |> assign(:page_title, gettext("Join"))
-    |> assign(:event, nil)
+    # Only redirect to an event that exists and is active; the event page
+    # sends unknown codes back to "/", which would otherwise loop.
+    with code when is_binary(code) <- Application.get_env(:claper, :default_event_code),
+         %Claper.Events.Event{} <- Claper.Events.get_event_with_code(code) do
+      redirect(socket, to: ~p"/e/#{code}")
+    else
+      _ ->
+        socket
+        |> assign(:page_title, gettext("Join"))
+        |> assign(:event, nil)
+    end
   end
 end

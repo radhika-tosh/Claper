@@ -660,6 +660,11 @@ defmodule ClaperWeb.EventLive.Show do
   end
 
   @impl true
+  def handle_event("select-poll-opt", %{"opt" => ""}, socket) do
+    {:noreply, socket |> assign(:selected_poll_opt, [])}
+  end
+
+  @impl true
   def handle_event(
         "select-poll-opt",
         %{"opt" => opt},

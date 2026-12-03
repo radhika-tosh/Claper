@@ -260,4 +260,61 @@ defmodule Claper.PollsTest do
       refute_receive {:poll_updated, _}
     end
   end
+
+  describe "wedding awards mode" do
+    alias Claper.Polls.{Poll, PollOpt}
+
+    defp opts(names_and_votes),
+      do: Enum.map(names_and_votes, fn {n, v} -> %PollOpt{id: n, content: n, vote_count: v} end)
+
+    defp names(indexed), do: Enum.map(indexed, fn {opt, _} -> opt.content end)
+
+    test "split_opts puts the first nominee_count choices on buttons and the rest in the dropdown" do
+      poll = %Poll{
+        multiple: false,
+        nominee_count: 2,
+        promote_threshold: 3,
+        poll_opts: opts([{"A", 0}, {"B", 0}, {"C", 1}, {"D", 0}])
+      }
+
+      {buttons, dropdown} = Polls.split_opts(poll)
+      assert names(buttons) == ["A", "B"]
+      assert names(dropdown) == ["C", "D"]
+      # Indexes still point at the original position, which is what attendees submit.
+      assert Enum.map(dropdown, &elem(&1, 1)) == [2, 3]
+    end
+
+    test "dropdown choices reaching promote_threshold become buttons, most votes first" do
+      poll = %Poll{
+        multiple: false,
+        nominee_count: 2,
+        promote_threshold: 2,
+        poll_opts: opts([{"A", 0}, {"B", 0}, {"C", 2}, {"D", 1}, {"E", 5}])
+      }
+
+      {buttons, dropdown} = Polls.split_opts(poll)
+      assert names(buttons) == ["A", "B", "E", "C"]
+      assert names(dropdown) == ["D"]
+      assert Enum.map(Polls.display_opts(poll), & &1.content) == ["A", "B", "E", "C", "D"]
+    end
+
+    test "multiple-answer and short polls have no dropdown" do
+      multi = %Poll{multiple: true, nominee_count: 1, poll_opts: opts([{"A", 0}, {"B", 0}])}
+      short = %Poll{multiple: false, nominee_count: 4, poll_opts: opts([{"A", 0}, {"B", 0}])}
+
+      refute Polls.has_extra_opts?(multi)
+      refute Polls.has_extra_opts?(short)
+      assert {[_, _], []} = Polls.split_opts(multi)
+    end
+
+    test "add_poll_opts_from_text appends one choice per line, skipping blanks and duplicates" do
+      changeset =
+        %Poll{poll_opts: [%PollOpt{content: "Rohan"}, %PollOpt{content: ""}]}
+        |> Polls.change_poll()
+        |> Polls.add_poll_opts_from_text("Sara\n\n  Kabir \nrohan\r\nSara\nDadi")
+
+      assert Enum.map(Ecto.Changeset.get_field(changeset, :poll_opts), & &1.content) ==
+               ["Rohan", "Sara", "Kabir", "Dadi"]
+    end
+  end
 end

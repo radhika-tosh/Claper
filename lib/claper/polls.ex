@@ -247,6 +247,90 @@ defmodule Claper.Polls do
   end
 
   @doc """
+  Append several poll opts at once, one per non-blank line of `text`.
+  Lines that duplicate an existing choice (case-insensitive) are skipped.
+  """
+  def add_poll_opts_from_text(changeset, text) when is_binary(text) do
+    existing = Ecto.Changeset.get_field(changeset, :poll_opts)
+    # Drop empty placeholder choices so pasting into a fresh poll doesn't leave blanks.
+    kept = Enum.reject(existing, &(is_nil(&1.content) or String.trim(&1.content) == ""))
+    seen = MapSet.new(kept, &String.downcase(String.trim(&1.content)))
+
+    {new_opts, _} =
+      text
+      |> String.split(~r/\R/)
+      |> Enum.map(&String.trim/1)
+      |> Enum.reject(&(&1 == ""))
+      |> Enum.reduce({[], seen}, fn line, {acc, seen} ->
+        key = String.downcase(line)
+
+        if MapSet.member?(seen, key),
+          do: {acc, seen},
+          else: {[%PollOpt{content: line} | acc], MapSet.put(seen, key)}
+      end)
+
+    Ecto.Changeset.put_assoc(changeset, :poll_opts, kept ++ Enum.reverse(new_opts))
+  end
+
+  # Wedding-awards mode. In a single-answer poll with more than
+  # `poll.nominee_count` choices, the first ones are "nominees" shown as
+  # buttons and the rest are offered in a "Someone else" dropdown. A dropdown
+  # choice is promoted to a button once it has `poll.promote_threshold` votes.
+
+  @doc "True when the poll should render its extra choices as a dropdown."
+  def has_extra_opts?(%Poll{multiple: true}), do: false
+
+  def has_extra_opts?(%Poll{poll_opts: opts} = poll) when is_list(opts),
+    do: length(opts) > nominee_count(poll)
+
+  def has_extra_opts?(_), do: false
+
+  defp nominee_count(%Poll{nominee_count: n}) when is_integer(n) and n > 0, do: n
+  defp nominee_count(_), do: 4
+
+  defp promote_threshold(%Poll{promote_threshold: n}) when is_integer(n) and n > 0, do: n
+  defp promote_threshold(_), do: 3
+
+  @doc """
+  Splits a poll's choices into `{buttons, dropdown}`, each a list of
+  `{poll_opt, index}` where `index` is the position in `poll.poll_opts`
+  (what attendees submit when voting). Buttons are the nominees in their
+  original order, then promoted choices with the most votes first.
+  """
+  def split_opts(%Poll{poll_opts: opts} = poll) do
+    indexed = Enum.with_index(opts)
+
+    if has_extra_opts?(poll) do
+      {nominees, extras} = Enum.split(indexed, nominee_count(poll))
+      threshold = promote_threshold(poll)
+
+      {promoted, rest} =
+        Enum.split_with(extras, fn {opt, _} -> (opt.vote_count || 0) >= threshold end)
+
+      {nominees ++ Enum.sort_by(promoted, fn {opt, _} -> -(opt.vote_count || 0) end), rest}
+    else
+      {indexed, []}
+    end
+  end
+
+  @doc """
+  Choices to show on the presenter screen: the button choices, then up to
+  three other dropdown choices that have votes (most votes first).
+  """
+  def display_opts(%Poll{} = poll) do
+    {buttons, dropdown} = split_opts(poll)
+
+    others =
+      dropdown
+      |> Enum.map(&elem(&1, 0))
+      |> Enum.filter(&((&1.vote_count || 0) > 0))
+      |> Enum.sort_by(&(-&1.vote_count))
+      |> Enum.take(3)
+
+    Enum.map(buttons, &elem(&1, 0)) ++ others
+  end
+
+  @doc """
   Remove a poll opt from a poll changeset.
   """
   def remove_poll_opt(changeset, poll_opt) do

@@ -144,7 +144,7 @@
         data-interaction-mode={to_string(interaction_mode?)}
         class={[
           "relative z-10 min-h-0 overflow-hidden border-y border-white/10 bg-gray-950 transition-[height] duration-300",
-          interaction_mode? && "h-auto max-h-[40dvh]",
+          interaction_mode? && "h-auto max-h-[75dvh]",
           !interaction_mode? && "h-[40dvh] min-h-40 max-h-[26rem]"
         ]}
       >
@@ -157,7 +157,7 @@
 
         <%= case @current_interaction do %>
           <% %Claper.Polls.Poll{} -> %>
-            <div class="max-h-[40dvh] overflow-y-auto overscroll-contain p-3">
+            <div class="max-h-[75dvh] overflow-y-auto overscroll-contain p-3">
               <.live_component
                 module={ClaperWeb.EventLive.PollComponent}
                 id={"#{@current_interaction.id}-poll"}
@@ -356,198 +356,20 @@
         </div>
       </section>
 
-      <section id="chat-panel" class="relative min-h-0 overflow-visible bg-black">
+      <%!-- Wedding-awards mode: no chat feed, comment box or reactions.
+            Guests only see the current poll. --%>
+      <section id="chat-panel" class="relative min-h-0 bg-black">
         <div
-          id="chat-feed"
-          class={[
-            "h-full space-y-3 overflow-y-auto overscroll-contain px-4 pt-4",
-            @state.message_reaction_enabled && "pb-40",
-            !@state.message_reaction_enabled && "pb-24"
-          ]}
-          data-room-reactions={to_string(@state.message_reaction_enabled)}
-          phx-update="stream"
-          phx-hook="RoomFeed"
-          data-chip="#new-messages-chip"
-          data-posts-nb={@post_count}
+          :if={!match?(%Claper.Polls.Poll{}, @current_interaction)}
+          class="flex h-full flex-col items-center justify-center gap-2 px-8 text-center"
         >
-          <.live_component
-            :for={{id, post} <- @streams.posts}
-            module={ClaperWeb.EventLive.PostComponent}
-            id={id}
-            post={post}
-            leaders={@leaders}
-            is_leader={@is_leader}
-            current_user={@current_user}
-            attendee_identifier={@attendee_identifier}
-            event={@event}
-            reaction_enabled={@state.message_reaction_enabled}
-            liked_posts={@like_posts}
-            loved_posts={@love_posts}
-            loled_posts={@lol_posts}
-          />
-        </div>
-
-        <div
-          :if={@post_count == 0 && @state.chat_enabled}
-          class="pointer-events-none absolute inset-0 flex items-center justify-center px-8 text-center text-sm text-gray-500"
-        >
-          {gettext("Be the first to ask a question or share a thought.")}
-        </div>
-
-        <button
-          id="new-messages-chip"
-          type="button"
-          class="absolute bottom-20 left-1/2 z-20 hidden -translate-x-1/2 rounded-full bg-primary-500 px-4 py-2 text-xs font-bold text-white shadow-xl"
-        >
-          <span data-unread-count></span> {gettext("new messages")}&nbsp;↓
-        </button>
-
-        <div
-          id="reacts"
-          phx-hook="GlobalReacts"
-          data-class-name="h-12 w-12"
-          class="pointer-events-none absolute inset-0 z-10 overflow-hidden"
-          phx-update="ignore"
-        >
-        </div>
-
-        <div
-          :if={@state.message_reaction_enabled}
-          id="room-reaction-fab"
-          phx-hook="RoomReactionFab"
-          class="absolute bottom-20 left-4 z-20 flex w-14 flex-col items-center gap-2"
-        >
-          <div
-            data-reaction-picker
-            role="menu"
-            class="hidden flex-col-reverse gap-2 rounded-full bg-gray-900/95 p-2 shadow-2xl"
-          >
-            <button
-              type="button"
-              data-reaction="heart"
-              role="menuitem"
-              aria-label={gettext("Heart")}
-              class="grid h-11 w-11 place-items-center rounded-full hover:bg-white/10"
-            >
-              <img
-                src="/images/icons/heart.svg"
-                draggable="false"
-                class="pointer-events-none h-6 w-6 select-none"
-              />
-            </button>
-            <button
-              type="button"
-              data-reaction="clap"
-              role="menuitem"
-              aria-label={gettext("Clap")}
-              class="grid h-11 w-11 place-items-center rounded-full hover:bg-white/10"
-            >
-              <img
-                src="/images/icons/clap.svg"
-                draggable="false"
-                class="pointer-events-none h-6 w-6 select-none"
-              />
-            </button>
-            <button
-              type="button"
-              data-reaction="hundred"
-              role="menuitem"
-              aria-label={gettext("Hundred")}
-              class="grid h-11 w-11 place-items-center rounded-full hover:bg-white/10"
-            >
-              <img
-                src="/images/icons/hundred.svg"
-                draggable="false"
-                class="pointer-events-none h-6 w-6 select-none"
-              />
-            </button>
-            <button
-              type="button"
-              data-reaction="raisehand"
-              role="menuitem"
-              aria-label={gettext("Raise hand")}
-              class="grid h-11 w-11 place-items-center rounded-full hover:bg-white/10"
-            >
-              <img
-                src="/images/icons/raisehand.svg"
-                draggable="false"
-                class="pointer-events-none h-6 w-6 select-none"
-              />
-            </button>
-          </div>
-          <button
-            type="button"
-            data-reaction-trigger
-            aria-label={gettext("Send a live reaction")}
-            aria-haspopup="menu"
-            aria-expanded="false"
-            class="grid h-14 w-14 place-items-center rounded-full border-4 border-gray-900 bg-supporting-yellow-100 shadow-xl"
-          >
-            <img
-              data-reaction-icon
-              src="/images/icons/heart.svg"
-              draggable="false"
-              class="pointer-events-none h-7 w-7 select-none"
-            />
-          </button>
+          <p class="text-2xl">🏆</p>
+          <p class="text-base font-bold text-white">{gettext("Waiting for the next award…")}</p>
+          <p class="text-sm text-gray-400">
+            {gettext("Keep this page open. Voting will appear here.")}
+          </p>
         </div>
       </section>
-
-      <footer
-        id="room-composer"
-        class="absolute inset-x-0 bottom-0 z-30 bg-transparent px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2"
-      >
-        <%= if @state.chat_enabled do %>
-          <.form
-            :let={f}
-            for={@post_changeset}
-            id="post-form"
-            class="attendee-composer flex items-center gap-1.5 rounded-2xl border border-white/20 px-1.5 py-1 shadow-2xl"
-            phx-hook="PostForm"
-            data-nickname={@nickname}
-            data-storage-key={"post-draft:#{@event.uuid}"}
-            phx-submit="save"
-          >
-            <button
-              id="composer-identity-button"
-              type="button"
-              aria-label={gettext("Choose identity")}
-              phx-click={JS.toggle(to: "#identity-menu")}
-              class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-black/60 text-xs font-bold text-white"
-            >
-              {if @nickname in [nil, ""], do: "A", else: String.first(@nickname)}
-            </button>
-
-            {textarea(f, :body,
-              id: "postFormTA",
-              disabled: !@state.anonymous_chat_enabled && @nickname in [nil, ""],
-              rows: 1,
-              maxlength: 255,
-              class:
-                "min-h-9 max-h-16 min-w-0 flex-1 resize-none border-0 bg-transparent px-2 py-2 text-base leading-5 text-white outline-hidden placeholder:text-white/70 focus:ring-0 disabled:cursor-not-allowed disabled:opacity-50",
-              placeholder:
-                if(!@state.anonymous_chat_enabled && @nickname in [nil, ""],
-                  do: gettext("Set your nickname to participate"),
-                  else: gettext("Ask, comment...")
-                )
-            )}
-
-            <button
-              type="submit"
-              id="submitBtn"
-              disabled
-              aria-label={gettext("Send message")}
-              class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-black/20 text-white opacity-50 transition disabled:cursor-not-allowed"
-            >
-              <img src="/images/icons/send.svg" class="h-5 w-5" />
-            </button>
-          </.form>
-        <% else %>
-          <div class="attendee-composer flex min-h-10 items-center rounded-2xl border border-white/20 px-3 text-sm text-white/60 shadow-2xl">
-            {gettext("Messages deactivated")}
-          </div>
-        <% end %>
-      </footer>
     </main>
   </div>
 <% else %>

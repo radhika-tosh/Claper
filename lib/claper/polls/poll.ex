@@ -13,6 +13,8 @@ defmodule Claper.Polls.Poll do
           poll_opts: [Claper.Polls.PollOpt.t()],
           poll_votes: [Claper.Polls.PollVote.t()] | nil,
           show_results: boolean() | nil,
+          nominee_count: integer(),
+          promote_threshold: integer(),
           inserted_at: NaiveDateTime.t(),
           updated_at: NaiveDateTime.t()
         }
@@ -25,6 +27,8 @@ defmodule Claper.Polls.Poll do
     field :enabled, :boolean
     field :multiple, :boolean
     field :show_results, :boolean
+    field :nominee_count, :integer, default: 4
+    field :promote_threshold, :integer, default: 3
 
     belongs_to :presentation_file, Claper.Presentations.PresentationFile
 
@@ -43,8 +47,19 @@ defmodule Claper.Polls.Poll do
   """
   def changeset(poll, attrs) do
     poll
-    |> cast(attrs, [:title, :position, :enabled, :total, :multiple, :show_results])
+    |> cast(attrs, [
+      :title,
+      :position,
+      :enabled,
+      :total,
+      :multiple,
+      :show_results,
+      :nominee_count,
+      :promote_threshold
+    ])
     |> cast_assoc(:poll_opts, required: true)
+    |> validate_number(:nominee_count, greater_than_or_equal_to: 1, less_than_or_equal_to: 20)
+    |> validate_number(:promote_threshold, greater_than_or_equal_to: 1)
     |> validate_required([:title, :presentation_file_id, :position])
     |> validate_length(:title, max: 255)
   end

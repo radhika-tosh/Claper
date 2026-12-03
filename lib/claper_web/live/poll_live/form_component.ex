@@ -11,6 +11,7 @@ defmodule ClaperWeb.PollLive.FormComponent do
      socket
      |> assign(assigns)
      |> assign_new(:dark, fn -> false end)
+     |> assign_new(:bulk_text, fn -> "" end)
      |> assign(:polls, list_polls(assigns))
      |> assign(:changeset, changeset)}
   end
@@ -28,13 +29,24 @@ defmodule ClaperWeb.PollLive.FormComponent do
   end
 
   @impl true
-  def handle_event("validate", %{"poll" => poll_params}, socket) do
+  def handle_event("validate", %{"poll" => poll_params} = params, socket) do
     changeset =
       socket.assigns.poll
       |> Polls.change_poll(poll_params)
       |> Map.put(:action, :validate)
 
-    {:noreply, socket |> assign(:changeset, changeset)}
+    {:noreply,
+     socket
+     |> assign(:changeset, changeset)
+     |> assign(:bulk_text, Map.get(params, "bulk_opts", socket.assigns.bulk_text))}
+  end
+
+  @impl true
+  def handle_event("bulk_add", _params, %{assigns: %{changeset: changeset}} = socket) do
+    {:noreply,
+     socket
+     |> assign(:changeset, Polls.add_poll_opts_from_text(changeset, socket.assigns.bulk_text))
+     |> assign(:bulk_text, "")}
   end
 
   @impl true

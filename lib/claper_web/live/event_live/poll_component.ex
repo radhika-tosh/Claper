@@ -78,7 +78,7 @@ defmodule ClaperWeb.EventLive.PollComponent do
         <div>
           <div id="poll-options" class="flex flex-col gap-2">
             <%= if (length @poll.poll_opts) > 0 do %>
-              <%= for {opt, idx} <- Enum.with_index(@poll.poll_opts) do %>
+              <%= for {opt, idx} <- visible_opts(@poll, @current_poll_vote, @show_results) do %>
                 <%= if (length @current_poll_vote) > 0 do %>
                   <% voted = Enum.any?(@current_poll_vote, &(&1.poll_opt_id == opt.id)) %>
                   <div class={[
@@ -166,6 +166,34 @@ defmodule ClaperWeb.EventLive.PollComponent do
             <% end %>
           </div>
 
+          <form
+            :if={Claper.Polls.has_extra_opts?(@poll) && @current_poll_vote == []}
+            id="poll-extra-form"
+            phx-change="select-poll-opt"
+            class="mt-2"
+          >
+            <% extra_selected = extra_selected?(@poll, @selected_poll_opt) %>
+            <label for="poll-extra-select" class="mb-1 block text-xs font-semibold text-gray-400">
+              {gettext("Or vote for someone else")}
+            </label>
+            <select
+              id="poll-extra-select"
+              name="opt"
+              class={[
+                "w-full rounded-xl border bg-gray-800 px-3 py-2.5 text-sm font-semibold text-white focus:border-primary-400 focus:ring-0",
+                extra_selected && "border-primary-400 bg-primary-900/40",
+                !extra_selected && "border-gray-700"
+              ]}
+            >
+              <option value="" selected={!extra_selected}>{gettext("Someone else…")}</option>
+              <%= for {opt, idx} <- extra_opts(@poll) do %>
+                <option value={idx} selected={Enum.member?(@selected_poll_opt, "#{idx}")}>
+                  {opt.content}
+                </option>
+              <% end %>
+            </select>
+          </form>
+
           <%= if (length @current_poll_vote) > 0 do %>
             <button
               type="button"
@@ -212,6 +240,29 @@ defmodule ClaperWeb.EventLive.PollComponent do
       </div>
     </div>
     """
+  end
+
+  # Buttons shown in the list: nominees + promoted choices. After voting, also
+  # the dropdown choice this guest picked and, if results are visible, the
+  # other dropdown choices that have votes.
+  defp visible_opts(poll, current_vote, show_results) do
+    {buttons, dropdown} = Claper.Polls.split_opts(poll)
+    voted_ids = MapSet.new(current_vote, & &1.poll_opt_id)
+
+    shown =
+      Enum.filter(dropdown, fn {opt, _} ->
+        MapSet.member?(voted_ids, opt.id) or
+          (show_results and current_vote != [] and (opt.vote_count || 0) > 0)
+      end)
+
+    buttons ++ shown
+  end
+
+  defp extra_opts(poll), do: poll |> Claper.Polls.split_opts() |> elem(1)
+
+  defp extra_selected?(poll, selected) do
+    extra_idx = MapSet.new(extra_opts(poll), fn {_, idx} -> "#{idx}" end)
+    Enum.any?(selected, &MapSet.member?(extra_idx, &1))
   end
 
   def toggle_poll(js \\ %JS{}) do

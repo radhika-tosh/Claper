@@ -44,7 +44,8 @@ defmodule ClaperWeb.Component.TextInput do
   attr :maxlength, :any, default: nil
   attr :class, :string, default: nil
 
-  attr :rest, :global, include: ~w(phx-debounce phx-blur inputmode pattern step readonly disabled)
+  attr :rest, :global,
+    include: ~w(phx-debounce phx-blur inputmode pattern step min max readonly disabled)
 
   slot :trailing, doc: "content rendered to the right of the input, e.g. a remove button"
 

@@ -1,1 +1,23 @@
 # SARDA members for the "Someone else" dropdown, one name per line.
+# Spelling from the guest list (capitalisation tidied).
+Shrish Tapuriah
+Vijay Laxmi Tapuriah
+Biren Rathi
+Rani Sarda
+Pawan Sarda
+Sunita Sarda
+Bhawna Sarda
+Jay Prakash Sarda
+Rakhi Sarda
+Bharat Sarda
+Shreya Sarda
+Ghanshyam Sarda
+Neelam Sarda
+Arvind Bhatter
+Meenakshi Bhatter
+Poonam Sarda
+Keshav Sarda
+Stuti Sarda
+Raghav Sarda
+Vasundra Sarda
+Santosh Mall

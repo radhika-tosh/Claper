@@ -1,1 +1,23 @@
 # CSU members for the "Someone else" dropdown, one name per line.
+# Spelling from the guest list (capitalisation tidied).
+Suruchi Rathi
+Dhwani Kankaria
+Atul Rathi
+Sunita Rathi
+Rupesh Jain
+Dazy Jain
+Jaisingh Surana
+Neeraj Surana
+Manoj Shyamsukha
+Madhu Shyamshukha
+Sanjay Sharma
+Kumud Sharma
+Rajesh Bohra
+Rita Bohra
+Dinesh Baid
+Krishna Binani
+Radhika Binani
+Sandip Bhutoria
+Manisha Bhutoria
+Sanjay Stallo Jain
+Preeti Jain

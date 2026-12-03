@@ -58,7 +58,7 @@ defmodule Claper.Polls.Poll do
       :promote_threshold
     ])
     |> cast_assoc(:poll_opts, required: true)
-    |> validate_number(:nominee_count, greater_than_or_equal_to: 1, less_than_or_equal_to: 20)
+    |> validate_number(:nominee_count, greater_than_or_equal_to: 0, less_than_or_equal_to: 20)
     |> validate_number(:promote_threshold, greater_than_or_equal_to: 1)
     |> validate_required([:title, :presentation_file_id, :position])
     |> validate_length(:title, max: 255)

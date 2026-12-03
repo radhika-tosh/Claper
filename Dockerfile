@@ -102,4 +102,4 @@ RUN mkdir /app/uploads && chmod -R 777 /app/uploads
 EXPOSE 4000
 WORKDIR "/app"
 USER root
-CMD ["sh", "-c", "/app/bin/claper eval 'Claper.Release.migrate(); Claper.Release.seeds()' && /app/bin/claper start"]
+CMD ["sh", "-c", "/app/bin/claper eval 'Claper.Release.migrate(); Claper.Release.seeds(); Claper.Release.wedding_awards()' && /app/bin/claper start"]

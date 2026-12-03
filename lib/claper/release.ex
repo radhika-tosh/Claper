@@ -27,6 +27,25 @@ defmodule Claper.Release do
     end
   end
 
+  @doc """
+  Imports the wedding award polls (priv/wedding) into the event whose code is
+  in WEDDING_AWARDS_EVENT. No-op when the variable is unset.
+  """
+  def wedding_awards do
+    case System.get_env("WEDDING_AWARDS_EVENT") do
+      code when is_binary(code) and code != "" ->
+        load_app()
+        Application.ensure_all_started(:ssl)
+
+        for repo <- repos() do
+          {:ok, _, _} = Ecto.Migrator.with_repo(repo, fn _ -> Claper.WeddingAwards.sync(code) end)
+        end
+
+      _ ->
+        :ok
+    end
+  end
+
   def rollback(repo, version) do
     load_app()
     {:ok, _, _} = Ecto.Migrator.with_repo(repo, &Ecto.Migrator.run(&1, :down, to: version))

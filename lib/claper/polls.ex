@@ -285,7 +285,7 @@ defmodule Claper.Polls do
 
   def has_extra_opts?(_), do: false
 
-  defp nominee_count(%Poll{nominee_count: n}) when is_integer(n) and n > 0, do: n
+  defp nominee_count(%Poll{nominee_count: n}) when is_integer(n) and n >= 0, do: n
   defp nominee_count(_), do: 4
 
   defp promote_threshold(%Poll{promote_threshold: n}) when is_integer(n) and n > 0, do: n

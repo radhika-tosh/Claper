@@ -1,0 +1,25 @@
+# Wedding awards. Edit this file, then re-run the import (see import_awards.exs).
+#
+# A line without " - " starts a group (CSU / SARDA / TOSHNIWAL).
+# "Award title - Nominee, Nominee, ..., Other"
+#   * Named people become buttons (in this order).
+#   * "Other" adds the "Someone else" dropdown, filled from members/<group>.txt.
+#   * Awards with no names yet are skipped.
+
+CSU
+Adhyaksh Mahodaya Award - Madhu Shyamsukha, Rashmi Binani, Neeraj Surana, Other
+Joru ka ghulam award - Kishan Binani, Manoj Shyamsukha, Sanjay Sharma, Jaisingh Surana, Other
+Glue of the group - Rashmi Binani, Rajesh Kankaria, Sanjay Jain, Other
+Chai Ho Toh Aisi Award - Sanjay Jain, Dinesh Baid, Kishan Binani, Sandeep Bhutoria, Other
+Google baba - Rajesh Kankaria, Sandeep Bhutoria, Other
+
+SARDA
+Suron Ka Sartaj Award - Indra masi, Ghanshyam mama, Santosh masi, Other
+Ultimate entertainer - JP Mama, Shreya Bhabhi, Arvind Masaji, Raghav Sarda, Other
+Unlimited battery - Santosh Masi, Pawan Mama, Laxmi Masi, Neelam mamiji, Other
+Creative Genius - Poonam mamiji, Indra Masi, Rakhi mamiji, Laxmi Masi, Other
+
+TOSHNIWAL
+Manuhaar Award - Madan dadu, madan dadu, madan dadu
+Lad kod Award -
+One liner award -

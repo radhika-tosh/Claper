@@ -15,7 +15,7 @@ defmodule ClaperWeb.EventLive.PollComponent do
         </p>
       </div>
 
-      <div id="poll-options" class="flex flex-col gap-2.5">
+      <div id="poll-options" class="flex flex-col gap-2.5 empty:hidden">
         <%= for {opt, idx} <- visible_opts(@poll, @current_poll_vote, @show_results) do %>
           <%= if @current_poll_vote != [] do %>
             <% voted = Enum.any?(@current_poll_vote, &(&1.poll_opt_id == opt.id)) %>
@@ -66,15 +66,20 @@ defmodule ClaperWeb.EventLive.PollComponent do
         class="mt-4"
       >
         <% extra_selected = extra_selected?(@poll, @selected_poll_opt) %>
+        <% dropdown_only? = @poll |> Claper.Polls.split_opts() |> elem(0) == [] %>
         <label for="poll-extra-select" class="wd-label mb-1.5 block text-center text-[0.68rem]">
-          {gettext("Or vote for someone else")}
+          {if dropdown_only?,
+            do: gettext("Pick your winner"),
+            else: gettext("Or vote for someone else")}
         </label>
         <select
           id="poll-extra-select"
           name="opt"
           class={["wd-select", extra_selected && "is-selected"]}
         >
-          <option value="" selected={!extra_selected}>{gettext("Someone else…")}</option>
+          <option value="" selected={!extra_selected}>
+            {if dropdown_only?, do: gettext("Choose someone…"), else: gettext("Someone else…")}
+          </option>
           <%= for {opt, idx} <- extra_opts(@poll) do %>
             <option value={idx} selected={Enum.member?(@selected_poll_opt, "#{idx}")}>
               {opt.content}
